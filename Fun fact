@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .counter {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Fun Facts</h1>
+        <div class="fact-box" id="factBox">
+            Click the button to get a random fun fact!
+        </div>
+        <button onclick="showRandomFact()">Get New Fact</button>
+        <div class="counter" id="counter"></div>
+    </div>
+
+    <script>
+        const facts = [
+            "Honey never spoils and can last for thousands of years!",
+            "A group of flamingos is called a 'flamboyance'.",
+            "Octopuses have three hearts and blue blood.",
+            "Bananas are berries, but strawberries aren't!",
+            "A day on Venus is longer than its year.",
+            "Sloths only defecate once a week.",
+            "Wombat poop is cubic-shaped.",
+            "Penguins have knees, but they're hidden under their feathers.",
+            "Seahorses are the only animals where the male gets pregnant.",
+            "Koalas have fingerprints identical to humans.",
+            "A group of crows is called a 'murder'.",
+            "Butterflies taste with their feet.",
+            "Cats have over 230 bones in their body.",
+            "The tongue of a blue whale can weigh as much as an elephant.",
+            "Starfish don't have brains.",
+            "Polar bears have black skin under their white fur.",
+            "Giraffes can't hum, but they communicate with infrasound.",
+            "A chicken's egg takes about 26 hours to form.",
+            "Snails can sleep for up to 3 years.",
+            "The smell of petrichor comes from an oil released by plants during rain.",
+            "Lightning strikes the Earth about 100 times every second.",
+            "A single lightning bolt can reach 30,000 Kelvin.",
+            "Cleopatra lived closer to the invention of the iPhone than to the construction of the Great Pyramid.",
+            "Honey is the only food that never goes bad.",
+            "A group of pandas is called an 'embarrassment'."
+        ];
+
+        let currentFactIndex = -1;
+
+        function showRandomFact() {
+            let randomIndex = Math.floor(Math.random() * facts.length);
+            
+            // Ensure we don't show the same fact twice in a row
+            while (randomIndex === currentFactIndex && facts.length > 1) {
+                randomIndex = Math.floor(Math.random() * facts.length);
+            }
+            
+            currentFactIndex = randomIndex;
+            document.getElementById('factBox').textContent = facts[randomIndex];
+            document.getElementById('counter').textContent = `Fact ${randomIndex + 1} of ${facts.length}`;
+        }
+
+        // Show a random fact on page load
+        showRandomFact();
+    </script>
+</body>
+</html>
